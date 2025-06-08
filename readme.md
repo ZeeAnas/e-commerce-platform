@@ -12,15 +12,14 @@ A front-end and back-end e commerce web application for admin built with Node.js
 * API documentation : Auto-gen swaggers UI documentation 
 
 ## Prerequities
-* Node.js and npm
+* Node.js v20.17.0 and npm
 * MySQL
 
 ## Installation
 1. ### Clone the repository
 gitl clone https://github.com/noroff-backend-1/ep-ca-1-ZeeAnas
-2. ### Node version
-v20.17.0
-3. ### Install dependcies
+
+2. ### Install dependcies
 * Back-end: npm install  
 
 - **bcrypt** `^6.0.0`  
