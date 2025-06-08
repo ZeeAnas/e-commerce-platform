@@ -6,17 +6,23 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const db = require('./models')
+const { seedInitialData } = require('./services/init.service')
+const swaggerUi = require('swagger-ui-express');
+const swaggerFile = require('./swagger-output.json')
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const cartRouter = require('./routes/cart')
 const categoriesRouter = require('./routes/categories')
+const brandsRouter = require('./routes/brands')
 const initRouter = require('./routes/init')
 const loginRouter = require('./routes/login')
 const registrationRouter = require('./routes/registration')
 const orderRouter = require('./routes/order')
 const productsRouter = require('./routes/products')
 const searchRouter = require('./routes/search')
+const membershipsRouter = require('./routes/memberships');
+const { log } = require('console');
 var app = express();
 
 // view engine setup
@@ -29,41 +35,39 @@ app.use(jsend.middleware)
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerFile))
 
-// ─── ONLY THIS PING ROUTE ───────────────────────────────────────────────────────
-app.get('/___ping___', (req, res) => {
-  return res.status(200).send('pong from back-end');
-});
+
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-//app.use('/cart', cartRouter)
-//app.use('/categories', categoriesRouter)
-//app.use('/init',initRouter)
-// app.use('/auth', registrationRouter)
-//app.use('/auth', loginRouter)
-//app.use('/order',orderRouter)
-//app.use('/products', productsRouter)
+app.use('/cart', cartRouter)
+app.use('/categories', categoriesRouter)
+app.use('/brands', brandsRouter)
+app.use('/init',initRouter)
+ app.use('/auth', registrationRouter)
+app.use('/auth', loginRouter)
+app.use('/orders',orderRouter)
+app.use('/products', productsRouter)
 app.use('/search', searchRouter) 
+app.use('/memberships', membershipsRouter)
 
 
-(async () => {
+const initPromise = (async () => {
   try {
-    await db.sequelize.authenticate();
-    console.log('Database connection is ok');
-
-    await db.sequelize.sync({ force: true });
-    console.log('tables dropped and recreated');
+    await db.sequelize.authenticate()
+    await db.sequelize.sync({ force: true })
+    console.log('Database synced');
+    await seedInitialData()
+    console.log('Data seeded');
     
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
+    
   } catch (err) {
-    console.error('failed to start:', err);
-    process.exit(1);
+    console.error('DB setup failed', err);
+    throw err;
+    
   }
-})()
+}) ()
 
 
 // catch 404 and forward to error handler
@@ -96,4 +100,4 @@ app.use(function(err, req, res, next) {
   
 });
 
-module.exports = app;
+module.exports = {app, initPromise};

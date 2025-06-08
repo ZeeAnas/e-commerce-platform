@@ -15,6 +15,12 @@ router.use(authToke)
 */
 router.get('/', async (req, res) => {
     try {
+        const categories = await sequelize.query (
+            `SELECT id, name FROM categories ORDER BY name`, {type: sequelize.QueryTypes.SELECT}
+        )
+        const brands = await sequelize.query (
+            `SELECT id, name FROM brands ORDER BY name`, { type: sequelize.QueryTypes.SELECT}
+        )
         if (req.user && req.user.role === 'admin') {
             const all = await productService.getAllProducts();
             return res.jsend.success({ statuscode: 200, result: all })
@@ -62,6 +68,20 @@ router.post('/', isAdmin, async (req, res) => {
 
     }
 });
+router.get('/:id', isAdmin, async(req,res) => {
+    try {
+        const id = req.params.id
+        const product = await productService.getProductById(id)
+        if(!product) {
+            return res.status(404).jsend.fail({ statuscode: 404, message:'No product found with that id' })
+        }
+        return res.jsend.success ({ statuscode: 200, result: product })
+    } catch (err) {
+        console.error(err);
+        return res.status(500).jsend.error ({ statuscode: 500, message: 'Server error fetching product'})
+        
+    }
+})
 
 // PUT /products/:id
 // updating product for admin only 
@@ -84,7 +104,7 @@ router.put('/:id', isAdmin, async(req,res) => {
 // soft deleting product for admin only
 router.delete('/:id', isAdmin, async (req, res) => {
     try {
-        const [count] = await productService.deleteProduct(req.params.id, {is_deleted:true});
+        const [count] = await productService.updateProduct(req.params.id, {is_deleted:true});
         if(count === 0) {
             return res.status(404).jsend.fail({ statuscode: 404, message: `No product was found with id=${req.params.id}`})
         }
@@ -94,5 +114,7 @@ router.delete('/:id', isAdmin, async (req, res) => {
         return res.status(500).jsend.error({ statuscode:500, message: err.message})
     }
 });
+
+
 
 module.exports = router;

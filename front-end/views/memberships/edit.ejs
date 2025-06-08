@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-4">
+  <h2>Edit Membership Plan</h2>
+
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+  <% if (success_msg) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+
+  <form action="/memberships/edit/<%= plan.id %>" method="POST">
+    <div class="mb-3">
+      <label class="form-label" for="name">Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        name="name"
+        value="<%= plan.name %>"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="min_treshold">Min Threshold</label>
+      <input
+        type="number"
+        class="form-control"
+        id="min_treshold"
+        name="min_treshold"
+        value="<%= plan.min_treshold %>"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="max_treshold">Max Threshold</label>
+      <input
+        type="number"
+        class="form-control"
+        id="max_treshold"
+        name="max_treshold"
+        value="<%= plan.max_treshold %>"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="discount_rate">Discount Rate (0–1)</label>
+      <input
+        type="number"
+        step="0.01"
+        class="form-control"
+        id="discount_rate"
+        name="discount_rate"
+        value="<%= plan.discount_rate %>"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="/memberships" class="btn btn-link">Cancel</a>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

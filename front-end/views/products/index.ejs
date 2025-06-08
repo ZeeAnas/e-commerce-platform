@@ -1,0 +1,124 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-4">
+  <% if (success_msg) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Products</h2>
+    <a href="/products/add" class="btn btn-success">Add Product</a>
+  </div>
+
+  <form class="row g-2 mb-3" method="GET" action="/products">
+    <div class="col-auto">
+      <input
+        type="text"
+        class="form-control"
+        name="q"
+        placeholder="Search products…"
+        value="<%= searchTerm || '' %>"
+      />
+    </div>
+    <div class="col-auto">
+        <select class="form-select" name="category">
+          <option value="">-- Select Category --</option>
+          <% categories.forEach(category => { %>
+            <option value="<%= category.id %>" <%= category.id == selectedCategory ? 'selected' : '' %>><%= category.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col-auto">
+        <select class="form-select" name="brand">
+          <option value="">-- Select Brand --</option>
+          <% brands.forEach(brand => { %>
+            <option value="<%= brand.id %>" <%= brand.id == selectedBrand ? 'selected' : '' %>><%= brand.name %></option>
+          <% }); %>
+        </select>
+      </div>
+    <div class="col-auto">
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Discount</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Image</th>
+          <th>Deleted</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!products || products.length === 0) { %>
+          <tr>
+            <td colspan="12" class="text-center">No products found.</td>
+          </tr>
+        <% } else { %>
+          <% products.forEach(p => { %>
+            <tr>
+              <td><%= p.id %></td>
+              <td><%= p.name %></td>
+              <td><%= p.description || '' %></td>
+              <td><%= p.quantity %></td>
+              <td>$<%= Number(p.unitprice).toFixed(2) %></td>
+              <td><%= (p.discount || 0).toFixed(2) %>%</td>
+              <td>
+                <% if (typeof p.brand === 'object' && p.brand !== null) { %>
+                  <%= p.brand.name %>
+                <% } else { %>
+                  <%= p.brand || '' %>
+                <% } %>
+              </td>
+              <td>
+                <% if (typeof p.category === 'object' && p.category !== null) { %>
+                  <%= p.category.name %>
+                <% } else { %>
+                  <%= p.category || '' %>
+                <% } %>
+              </td>
+              <td>
+                <% if (p.imgurl) { %>
+                  <img
+                    src="<%= p.imgurl %>"
+                    alt="<%= p.name %>"
+                    style="max-height: 50px;"
+                  />
+                <% } %>
+              </td>
+              <td><%= p.is_deleted ? 'Yes' : 'No' %></td>
+              <td><%= new Date(p.date_added).toLocaleDateString() %></td>
+              <td>
+                <a href="/products/edit/<%= p.id %>" class="btn btn-sm btn-warning">Edit</a>
+                <form
+                  action="/products/delete/<%= p.id %>"
+                  method="POST"
+                  class="d-inline needs-confirm"
+                  data-confirm-message="Delete this product?"
+                >
+                  <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

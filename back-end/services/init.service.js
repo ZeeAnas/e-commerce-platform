@@ -1,6 +1,7 @@
 
 const bcrypt = require('bcrypt');
-const { Role, User, Membership, Category, Product, sequelize } = require('../models');
+const fetch = require('node-fetch')
+const { Role, User, Membership, Category, Product, Brand } = require('../models');
 
 async function seedInitialData() {
     // Cecks if we have any products in our DB and skips seeding
@@ -17,6 +18,35 @@ async function seedInitialData() {
     await Role.findOrCreate({
         where: { id: 2 },
         defaults: { name: 'user' }
+    });
+
+    // Seeding memberships
+    await Membership.findOrCreate({
+        where: { id: 1 },
+        defaults: {
+            name: 'Bronze',
+            min_treshold: 0,
+            max_treshold: 14,
+            discount_rate: 0.00
+        },
+    });
+    await Membership.findOrCreate({
+        where: { id: 2 },
+        defaults: {
+            name: 'Silver',
+            min_treshold: 15,
+            max_treshold: 29,
+            discount_rate: 0.15
+        },
+    });
+    await Membership.findOrCreate({
+        where: { id: 3 },
+        defaults: {
+            name: 'Gold',
+            min_treshold: 30,
+            max_treshold: 999999,
+            discount_rate: 0.30
+        },
     });
 
     // seeding Admin user
@@ -37,34 +67,7 @@ async function seedInitialData() {
         }
     });
 
-    // Seeding memberships
-    await Membership.findOrCreate({
-        where: { id: 2 },
-        defaults: {
-            name: 'Bronze',
-            min_threshhold: 0,
-            max_threshold: 14,
-            discount_rate: 0.00
-        },
-    });
-    await Membership.findOrCreate({
-        where: { id: 1 },
-        defaults: {
-            name: 'Silver',
-            min_threshhold: 15,
-            max_threshold: 29,
-            discount_rate: 0.15
-        },
-    });
-    await Membership.findOrCreate({
-        where: { id: 3 },
-        defaults: {
-            name: 'Gold',
-            min_treshold: 30,
-            max_treshold: 999999,
-            discount_rate: 0.30
-        },
-    });
+
 
     // Fetching noroff products
     const response = await fetch('http://backend.restapi.co.za/items/products')
@@ -88,18 +91,47 @@ async function seedInitialData() {
         }
         const categoryRow = categoryCache[categoryName];
 
+        
+        if (!item.name) {
+            console.warn(`Skipping product with missing title: ${JSON.stringify(item)}`)
+            continue;
+        }
+        const productName = item.name
+
+        if (!item.imgurl) {
+            console.warn(`Skipping product with missing imgurl: ${JSON.stringify(item)}`);
+            continue;
+          }
+
+        const imageUrl = item.imgurl;
+
+        // 4) FIND or CREATE a Brand for this item
+        //    Adjust “item.brand” below if Noroff’s JSON uses a different field name for brand
+        // FIND or CREATE a Brand for this item
+        let brandName = 'Unknown Brand';       // ← changed to let
+        if (item.brand && typeof item.brand === 'string' && item.brand.trim() !== '') {
+            brandName = item.brand.trim();
+        }
+        const [brandRow] = await Brand.findOrCreate({
+            where: { name: brandName },
+            defaults: { name: brandName }
+        });
+
         // Creating product pointing to that category
         await Product.create({
-            name: item.tittle,
+            name: productName,
             description: item.description || null,
             unitprice: parseFloat(item.price) || 0.0,
             date_added: new Date(),
-            imgurl: Array.isArray(item.images) && item.images.length ? item.images[0] : item.thumbnail || null,
-            quantitiy: typeof item.stock === 'number' ? item.stock : 10,
-            category_id: categoryRow.id
+            imgurl: imageUrl,
+            quantity: typeof item.stock === 'number' ? item.stock : 10,
+            category_id: categoryRow.id,
+            brand_id: brandRow.id,
+            is_deleted: false
+
 
         })
-        
+
     }
     return { alreadyInitialized: false };
 

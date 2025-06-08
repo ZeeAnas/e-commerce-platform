@@ -1,4 +1,4 @@
-const { Product } = require('../models')
+const { Product, Category, Brand  } = require('../models')
 
 const createProduct = async (productData) => {
     return await Product.create(productData)
@@ -14,7 +14,12 @@ const getAllProducts = async () => {
 };
 
 const getProductById = async(id) => {
-    return await Product.findByPk(id)
+    return await Product.findByPk(id, {
+        include: [
+            {model: Brand, as:'brand', attributes:['id', 'name']},
+            { model: Category, as: 'category', attributes:['id', 'name']}
+        ]
+    })
 };
 
 const updateProduct = async(id, updates) => {

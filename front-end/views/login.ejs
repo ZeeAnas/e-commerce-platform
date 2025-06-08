@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('partials/header') %>
+        <link rel="stylesheet" href="/ep-ca-1-ZeeAnas/front-end/public/stylesheets/style.css"/>
+        <title>Admin Login</title>
+    </head>
+    <body>
+        <div>
+        <div class="login-card">
+            <h3 class="text-center mb-3">Admin Login</h3>
+            <form id="loginForm">
+                <div class="mb-3">
+                   <label>Email</label>
+                   <input type="email" name="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <div id="error" class="text-danger mt-2"></div>
+            </form>
+        </div>
+        </div>
+        <script src="/js/login.js"></script>
+    </body>
+</html>

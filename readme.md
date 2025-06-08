@@ -1,29 +1,109 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/uojpyE5I)
+# E-commerce platform 
+A front-end and back-end e commerce web application for admin built with Node.js, express, mySQL  and EJS on the front end. It provides REST API endpoinys for products, brands, categories, carts, users and membership with authentication using JWT and role-base authorization for admin operations.
 
-![Noroff](http://images.restapi.co.za/pvt/Noroff-64.png)
-# Noroff
-## Back-end Development Year 1
-### EP - Course Assignment Back-end
+## Features
+* User Authentication: JWT-based login and registration with role support for admin and user
+* Association handling: Sequelize relations between products, categories, brands, orders and carts
+* Data seeding : Init data (roles, memberships, admin user and sample products fetched from  (http://backend.restapi.co.za/items/products) )
+* Admin dashboard: CRUD operations on products, categories and brands via protected routes
+* Soft Deletes: Products can be soft deleted switching only is deleted to yes
+* Search & filters: Text search and dropdown filters for brands, and categories
+* Testing: Jest & supertest suites covers authentication, brands, categories and products
+* API documentation : Auto-gen swaggers UI documentation 
+
+## Prerequities
+* Node.js and npm
+* MySQL
+
+## Installation
+1. ### Clone the repository
+gitl clone https://github.com/noroff-backend-1/ep-ca-1-ZeeAnas
+2. ### Install dependcies
+npm install
+3. ### Configure environement
+Create an .env in the root 
+DB_HOST= localhost
+DB_USERNAME = 
+DB_PASSWORD = 
+DB_NAME = ecommerce_db
+DB_DIALECT = mysql
+DB_PORT = 3000
+JWT_SECRET = hks2sjhKllls59jh0MuYssngs73hghgj6jKhLjyh
+JWT_EXPIRES_IN=2h
+
+## Running the aplication
+### Back-end
+npm start on the back-end terminal
+### Front-end 
+npm start on the front-end terminal 
+Visit:
+* API:http://localhost:3000
+* Front-end: http://localhost:3002
+* Swagger UI: http://localhost:3000/docs
+
+## Database seeding
+On poastman do a POST request http://localhost:3000/init to seed the database with the following: 
+* Admin user(Admin/P@ssword2023)
+* Memberships (bronze, silver, gold)
+*  Products, categories and brands fetched from the external REST API
+
+## API Endpoints
+| Method | Endpoint         | Description                       |
+| ------ | -----------      | --------------------------------  |
+| POST   |   `/init`        | To seed the database              |
+| POST   |`/auth/register`  | Register a new user               |
+| POST   | `/auth/login`    | To login                          |
+| GET    | `/products`      | to get all products               |
+| GET    | `/products/:id`  | retrive product with id           |
+| POST   | `products`       | Create a new product              |
+| PUT    | `/products/:id`  | Update a product with id          |
+| DELETE | `/products/:id`  | delete product with id            |
+| GET    | `/categories`    | to get all categories             |
+| GET    | `/categories/:id`| retrive category with id          |
+| POST   | `categories`     | Create a new category             |
+| PUT    | `/categories/:id`|  Update a category with id        |
+| DELETE | `/categories/:id`| delete category with id           |
+| GET    | `/brands`        | to get all brands                 |
+| GET    | `/brands/:id`    | To get a brand with a specific id |
+| POST   | `brands`         | To create a new brand             |
+| PUT    | `/brands/:id`    | Update brand with an id           |
+| DELETE | `/brands/:id`    | Update brand with an id           |
+| GET    | `/orders`        | Get all orders                    |
+| GET    | `/memberships`   | Get all memberships               |
+| GET    | `/cart`          | TGet cart                         |
+
+## Testing
+Run all test suits with: 
+* npm test
+* NB: make sure to npm start first then seed tha database then npm test !!
+It covers : 
+* Authentication
+* Categories: creating new category, updating category
+* Brands: creating new brand, updating brand
+* Products: creating new product, getting that newly created product and deleting it.
+
+## Generate Swagger spec
+* node swagger.js
+* (optional) node enhance-swagger.js
+* Start the server npm start
+* Visit http://localhost:3000/docs
 
 
-Startup code for Noroff back-end development 1 - EP course (e-commerce). Ensure that your back-end and front-end code are in the respective folders
-
-- [back-end folder for back-end code (back-end)](./back-end)
-- [front-end folder for front-end code (front-end)](./front-end)
-
-Instruction for the course assignment is in the LMS (Moodle) system of Noroff.
-[https://lms.noroff.no](https://lms.noroff.no)
-
-![IMPORTANT](http://images.restapi.co.za/pvt/important_icon.png)
-
-You will not be able to make any submission after the deadline of the course assignment. Make sure to make all your commit **BEFORE** the deadline
-
-Only your main branch will be graded.
-
-![HELP](http://images.restapi.co.za/pvt/help_small.png)
-
-If you are unsure of any instructions for the course assignment, contact out to your teacher on **Microsoft Teams**.
-
-**REMEMBER** Your Moodle LMS submission must have your repository link **AND** your Github username in the text file.
-
----
+## References
+1. OpenAi ChatGPT : this project was developed with assistance form Chatgpt and Copilot.
+Specifically: 
+- Code structure
+- Debugging and error solving
+- Explanation on how things work like relationships etc..
+- How to implement the solutions
+- Views.ejs 
+- Helped me to with enhance-swagger so I don t have to to do the repetetive typing
+All generated responses were reviewed, adapted and integrated manually to fit the project requirement
+2. github Repositeries
+- Looked at old github repositeries for inspiration
+3. StackOverflow
+- Looked for answers for har errors
+4. Teacher
+- Helped me with Cannot read properties of undefined (reading 'headersSent') that I couldn t solve that blocked my whole project for some time
+5. Youtube videos
+- For jira and 3NF tutorials and explanation

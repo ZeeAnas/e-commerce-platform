@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-4">
+  <% if (success_msg) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+  <% if (error_msg) { %>
+    <div class="alert alert-danger"><%= error_msg %></div>
+  <% } %>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Brands</h2>
+    <a href="/brands/add" class="btn btn-success">Add Brand</a>
+  </div>
+
+  <form class="row g-2 mb-3" method="GET" action="/brands">
+    <div class="col-auto">
+      <input
+        type="text"
+        class="form-control"
+        name="q"
+        placeholder="Search brands…"
+        value="<%= searchTerm %>"
+      />
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!brands.length) { %>
+          <tr>
+            <td colspan="3" class="text-center">No brands found.</td>
+          </tr>
+        <% } else { %>
+          <% brands.forEach(b => { %>
+            <tr>
+              <td><%= b.id %></td>
+              <td><%= b.name %></td>
+              <td>
+                <a href="/brands/edit/<%= b.id %>" class="btn btn-sm btn-warning">Edit</a>
+                <form
+                  action="/brands/delete/<%= b.id %>"
+                  method="POST"
+                  class="d-inline needs-confirm"
+                  data-confirm-message="Delete this brand?"
+                >
+                  <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

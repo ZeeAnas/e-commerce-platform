@@ -4,7 +4,6 @@ const categoryService = require ('../services/category.service');
 const { isAdmin } = require('../middleware/authorization')
 const authToken = require('../middleware/auth')
 
- 
 
 // GET all categories
 router.get('/', async (req, res) => {
@@ -17,6 +16,22 @@ router.get('/', async (req, res) => {
         
     }
 }); 
+router.get('/:id', authToken, isAdmin, async(req, res) => {
+    try {
+        const id = req.params.id
+    const category = await categoryService.getCategoryById(id)
+    if(!category) {
+        return res.status(404).jsend.fail({ statuscode: 404, message: `no category found with id=${id}`})
+    }
+    return res.jsend.success({ statuscode: 200, result: category })
+    } catch (err) {
+        console.error(err);
+    return res
+      .status(500)
+      .jsend.error({ statuscode: 500, message: 'Server error fetching category' });
+    }
+    
+})
 
 // POST /categories
 // creating new category for admin only 

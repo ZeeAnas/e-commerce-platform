@@ -31,7 +31,7 @@ module.exports = (sequelize, DataTypes ) => {
             type: DataTypes.STRING(100),
             allowNull: false
         },
-        mambership_id: {
+        membership_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: { model: 'memberships', key: 'id' }

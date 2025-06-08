@@ -6,12 +6,12 @@ module.exports = (sequelize, DataTypes) => {
             primaryKey: true,
         },
         name: {
-            type: DataTypes.STRING(50),
+            type: DataTypes.STRING(100),
             allowNull: false,
             validate: {
                 len: {
-                    args: [3, 50],
-                    msg: 'Name must be 3-50 charachters longs'
+                    args: [1, 100],
+                    msg: 'Name must be 1-100 charachters longs'
 
                 }
 
@@ -28,18 +28,22 @@ module.exports = (sequelize, DataTypes) => {
         },
         date_added: {
             type: DataTypes.DATE,
-            allowNull: false
+            allowNull: false,
+            defaultValue: DataTypes.NOW
         },
         imgurl: {
             type: DataTypes.STRING,
             allowNull: false,
-            validate:{
-                isUrl: true
-            }
+            
         },
         quantity: {
             type: DataTypes.INTEGER,
             allowNull: false,
+        },
+        is_deleted: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+            defaultValue: false
         }
     }, {
         tableName: 'products',

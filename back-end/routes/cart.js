@@ -6,16 +6,12 @@ const cartService = require('../services/cart.service');
 const orderService = require('../services/order.service');
 const { Product, OrderItem } = require('../models');
 
-// Applying jsend and JWT auth too all /cart routes
-// Only authenticated user with role memmber may access htese endpoints
+
 
 router.use(auth);
 router.use(isMember);
 
-/**
- * GET/cart
- * Retrieve the current user's cart items with product data
- */
+
 router.get('/', async (req, res) => {
     try {
         const cart = await cartService.getOrCreateCart(req.user.id)
@@ -35,7 +31,7 @@ router.post('/', async (req, res) => {
     try {
         const userId = req.user.id;
         const { productId, quantity = 1 } = req.body
-        // Add to cart and throw error if not found or not enogh stock
+        
         const item = await cartService.addToCart(userId, productId, quantity);
         return res.status(201).jsend.success ({ statuscode: 201, result: item});
     } catch (err) {
@@ -45,10 +41,7 @@ router.post('/', async (req, res) => {
     }
 });
 
-/**
- * POST/cart/chekout/now
- * Checkout the user's current cart, creating and order with In progress status
- */
+
 router.post('/checkout/now', async (req, res) => {
     try {
         const userId = req.user.id;

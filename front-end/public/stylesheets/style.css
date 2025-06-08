@@ -1,6 +1,23 @@
 body {
   padding: 50px;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+.login-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+.login-card {
+  padding: 2rem; 
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); 
+  max-width: 400px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 0.5rem;
 }
 
 a {
