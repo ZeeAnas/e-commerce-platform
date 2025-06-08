@@ -105,10 +105,8 @@ async function seedInitialData() {
 
         const imageUrl = item.imgurl;
 
-        // 4) FIND or CREATE a Brand for this item
-        //    Adjust “item.brand” below if Noroff’s JSON uses a different field name for brand
-        // FIND or CREATE a Brand for this item
-        let brandName = 'Unknown Brand';       // ← changed to let
+        
+        let brandName = 'Unknown Brand';   
         if (item.brand && typeof item.brand === 'string' && item.brand.trim() !== '') {
             brandName = item.brand.trim();
         }
