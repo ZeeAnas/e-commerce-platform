@@ -141,8 +141,10 @@ Specifically:
 - Explanation on how things work like relationships etc..
 - How to implement the solutions
 - Views.ejs 
-- Helped me to with enhance-swagger so I don t have to to do the repetetive typing
+- Helped me to with enhance-swagger so I don t have to to do the repetetive typing.
+
 All generated responses were reviewed, adapted and integrated manually to fit the project requirement
+
 2. github Repositeries
 - Looked at old github repositeries for inspiration
 3. StackOverflow
