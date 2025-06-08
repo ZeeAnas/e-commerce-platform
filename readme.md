@@ -18,8 +18,42 @@ A front-end and back-end e commerce web application for admin built with Node.js
 ## Installation
 1. ### Clone the repository
 gitl clone https://github.com/noroff-backend-1/ep-ca-1-ZeeAnas
-2. ### Install dependcies
-npm install
+2. ### Node version
+v20.17.0
+3. ### Install dependcies
+* Back-end: npm install  
+
+- **bcrypt** `^6.0.0`  
+- **cookie-parser** `~1.4.4`  
+- **debug** `~2.6.9`  
+- **dotenv** `^16.5.0`  
+- **ejs** `~2.6.1`  
+- **express** `~4.16.1`  
+- **http-errors** `~1.6.3`  
+- **jsend** `^1.1.0`  
+- **jsonwebtoken** `^9.0.2`  
+- **morgan** `~1.9.1`  
+- **mysql2** `^3.14.1`  
+- **node-fetch** `^2.7.0`  
+- **sequelize** `^6.37.7`  
+- **swagger-autogen** `^2.23.7`  
+- **swagger-ui-express** `^5.0.1`  
+- **jest** `^29.7.0`  
+- **supertest** `^7.1.1`  
+
+* front-end: 
+- **body-parser** `^2.2.0`  
+- **bootstrap** `^5.3.6`  
+- **connect-flash** `^0.1.1`  
+- **cookie-parser** `~1.4.4`  
+- **debug** `~2.6.9`  
+- **ejs** `~2.6.1`  
+- **express** `~4.16.1`  
+- **express-session** `^1.18.1`  
+- **http-errors** `~1.6.3`  
+- **jsonwebtoken** `^9.0.2`  
+- **morgan** `~1.9.1`  
+- **node-fetch** `^2.7.0`
 3. ### Configure environement
 Create an .env in the root 
 DB_HOST= localhost
@@ -88,6 +122,17 @@ It covers :
 * Start the server npm start
 * Visit http://localhost:3000/docs
 
+## Example of .env file
+DB_USERNAME = root
+DB_PASSWORD = A15309700r
+DB_NAME = ecommerce_db
+DB_HOST = localhost
+DB_DIALECT = mysql
+DB_UNDERSCORED = true
+DB_PORT = 3000
+DATA_URL = http://backend.restapi.co.za/items/products
+JWT_SECRET = hks2sjhKllls59jh0MuYssngs73hghgj6jKhLjyh
+JWT_EXPIRES_IN=2h
 
 ## References
 1. OpenAi ChatGPT : this project was developed with assistance form Chatgpt and Copilot.
