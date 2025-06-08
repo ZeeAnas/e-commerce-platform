@@ -8,7 +8,8 @@ function isAuthenticated (req, res, next) {
 
 // for normal user 
 function isMember(req, res, next) {
-    if(req.user && req.user.role === 'user') {
+    const role = req.user && req.user.role
+    if(role && role.toLowerCase() === 'user') {
         return next();
     }
     return res.status(403).jsend.fail({  statuscode:403, message: 'Members only'})
@@ -16,7 +17,8 @@ function isMember(req, res, next) {
 
 // for admins
 function isAdmin (req, res, next) {
-    if(req.user && req.user.role === 'admin') {
+    const role = req.user &&  req.user.role
+    if(role && role.toLowerCase() === 'admin') {
         return next()
     }
     return res.status(403).jsend.fail({ statuscode:403, message: 'Admins only'})
